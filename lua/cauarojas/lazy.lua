@@ -119,7 +119,7 @@ require("lazy").setup({
           ["<C-f>"] = cmp.mapping.scroll_docs(4),
           ["<C-Space>"] = cmp.mapping.complete(),
           ["<C-e>"] = cmp.mapping.abort(),
-          ["<CR>"] = cmp.mapping.confirm({ select = true }),
+          ["<CR>"] = cmp.mapping.confirm({ select = false }),
           ["<Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
               cmp.select_next_item()
@@ -155,7 +155,9 @@ require("lazy").setup({
           vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
           vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
           vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+          vim.keymap.set("n", "<F2>", vim.lsp.buf.rename, opts)
           vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+          vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, opts)
           vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
           vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
         end,
@@ -222,6 +224,17 @@ require("lazy").setup({
       require("lualine").setup({
         options = { theme = "onedark" },
       })
+    end,
+  },
+
+  -- Commenting
+  {
+    "numToStr/Comment.nvim",
+    config = function()
+      local comment = require("Comment.api")
+      require("Comment").setup()
+      vim.keymap.set("n", "<C-;>", comment.toggle.linewise.current, { desc = "Toggle comment" })
+      vim.keymap.set("v", "<C-;>", "<ESC><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmode())<CR>", { desc = "Toggle comment" })
     end,
   },
 
